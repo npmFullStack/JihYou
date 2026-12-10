@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jb</title>
+
+    <!-- Dev-only error overlay. Runs before React so it catches import/render crashes. -->
+    <script>
+      (function () {
+        function show(title, detail) {
+          var box = document.getElementById('__err');
+          if (!box) {
+            box = document.createElement('div');
+            box.id = '__err';
+            box.style.cssText =
+              'position:fixed;inset:0;z-index:999999;background:#1a0010;color:#ffb4c8;' +
+              'font:13px/1.5 ui-monospace,Consolas,monospace;padding:20px;overflow:auto;' +
+              'white-space:pre-wrap;text-align:left;';
+            (document.body || document.documentElement).appendChild(box);
+          }
+          box.textContent +=
+            '\n\n=== ' + title + ' ===\n' + detail + '\n';
+          console.error(title, detail);
+        }
+
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (t && t !== window && (t.tagName === 'SCRIPT' || t.tagName === 'LINK' || t.tagName === 'IMG')) {
+            show(
+              'Resource failed to load',
+              '<' + t.tagName.toLowerCase() + ' src="' + (t.src || t.href) + '">'
+            );
+          } else {
+            show('Runtime error', (e.error && e.error.stack) || e.message);
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (e) {
+          show('Unhandled promise rejection', (e.reason && e.reason.stack) || String(e.reason));
+        });
+
+        // Sanity check: did React mount at all?
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.childElementCount === 0) {
+              show(
+                'React did not mount',
+                'The #root element is empty 3s after load.\n' +
+                'Check the browser console for import errors, a missing asset, ' +
+                'or a thrown exception inside <App />.'
+              );
+            }
+          }, 3000);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
