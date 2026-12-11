@@ -128,7 +128,7 @@ function Home() {
   return (
     <div className="bg-white font-sans">
       {/* Hero */}
-      <section className="relative isolate -mt-16 flex min-h-screen w-full items-center overflow-hidden">
+      <section className="relative isolate -mt-16 flex min-h-[100dvh] w-full items-center overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 h-full w-full [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#dc2626_100%)]"
@@ -170,8 +170,8 @@ function Home() {
             </div>
           </div>
 
-          {/* Right: hero image */}
-          <div className="flex w-full items-center justify-center lg:w-1/2 lg:justify-end">
+          {/* Right: hero image — hidden on mobile, visible on lg+ */}
+          <div className="hidden w-full items-center justify-center lg:flex lg:w-1/2 lg:justify-end">
             <img
               src={heroImg}
               alt="JihYou kiosk-style ordering preview"
